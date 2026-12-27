@@ -12,17 +12,11 @@ Eight short, runnable examples showing what popular Python machine learning libr
 uv sync --locked
 ```
 
-> **Intel Mac?** That command fails. Use this instead (everything except the PyCaret example is installed):
->
-> ```bash
-> uv sync --locked --no-install-package llvmlite --no-install-package numba
-> ```
-
 **2. Run the quickest example.** It uses built-in sample data and saves no files:
 
 ```bash
 cd src
-uv run --no-sync python optuna_with_pruner.py
+uv run python optuna_with_pruner.py
 ```
 
 **3. Check the result.** Success ends with lines like these (your numbers will vary):
@@ -37,7 +31,7 @@ This means the best settings found scored about 95% accuracy, and 43 weak attemp
 
 ## Pick an example
 
-Run any of these from `src/` with `uv run --no-sync python <script>`.
+Run any of these from `src/` with `uv run python <script>`.
 
 | I want to... | Script | What you get |
 |---|---|---|
@@ -54,15 +48,14 @@ Run any of these from `src/` with `uv run --no-sync python <script>`.
 
 Results print in the terminal. Some examples also save files:
 
-- **MLflow:** run `uv run --no-sync mlflow ui` from `src/`, then open <http://127.0.0.1:5000>.
+- **MLflow:** run `uv run mlflow ui` from `src/`, then open <http://127.0.0.1:5000>.
 - **AutoGluon:** trained models are saved in `src/AutogluonModels/`.
 
 ## Watch out for
 
 - **Run from `src/`.** Several scripts cannot find their data from any other folder.
 - **Downloads:** the Hugging Face and fastai examples download models or data on first run. fastai also trains an image model, which can be slow without a GPU.
-- **These are demos.** Sample data is small, so do not base decisions on the scores. AutoGluon's ranking is scored on its own training data, which makes it look better than it is.
-- **Do not commit generated files.** Git does not ignore `AutogluonModels/` or `mlflow.db`.
+- **These are demos.** Sample data is small, so do not base decisions on the scores. The AutoGluon example predicts which customers will leave, using made-up customer records. The PyCaret example predicts which machines need repair, using made-up sensor readings.
 
 ## More
 

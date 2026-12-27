@@ -1,12 +1,13 @@
 [project]
-name = "ml-automation"
+name = "favorite-ml-libraries"
 version = "0.1.0"
 description = "ML Automation"
 readme = "README.md"
-requires-python = ">=3.11"
+requires-python = ">=3.11,<3.12"
 dependencies = [
-    "autogluon-tabular>=1.1.1",
+    "autogluon-tabular>=1.1.1,<1.6",  # 1.6+ needs pandas 2.2+, PyCaret needs older
     "fastai>=2.7.18",
+    "lightgbm>=4.7.0",
     "mlflow>=2.17.2",
     "neuralprophet>=0.4.2",
     "numpy<2",
@@ -18,3 +19,7 @@ dependencies = [
     "torchvision>=0.16,<0.17",
     "transformers>=4.35,<4.36",
 ]
+
+[tool.uv]
+# Newer releases have no prebuilt Intel Mac packages.
+constraint-dependencies = ["llvmlite<0.46", "numba<0.63"]

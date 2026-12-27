@@ -7,7 +7,7 @@ import pandas as pd
 from pycaret.classification import *
 
 # Load data
-data = pd.read_csv("../data/my_dataset.csv")
+data = pd.read_csv("../data/machine_maintenance.csv")
 
 # Setup pipeline
 setup(
@@ -25,4 +25,4 @@ print(tuned_best)
 
 # We're looking at a benchmark of different machine learning algorithms,
 # then a detailed evaluation of the winner after optimization.
-# GradientBoostingClassifier(...)
+# QuadraticDiscriminantAnalysis(...)
